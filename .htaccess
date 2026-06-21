@@ -1,0 +1,13 @@
+RewriteEngine On
+RewriteBase /task2/
+
+# SEO-friendly URLs
+# /post/my-slug -> index.php?page=post&slug=my-slug
+RewriteRule ^post/([a-z0-9-]+)/?$ index.php?page=post&slug=$1 [L,QSA]
+
+# /category/my-category -> index.php?page=category&category=my-category
+RewriteRule ^category/([a-z0-9-]+)/?$ index.php?page=category&category=$1 [L,QSA]
+
+# Don't rewrite existing files/dirs
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
